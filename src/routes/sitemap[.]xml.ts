@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { blogPosts } from "../lib/blog";
+import { blogPosts, latestPostDate } from "../lib/blog";
 
 const BASE_URL = "https://affluence.vn";
 
 interface SitemapEntry {
   path: string;
+  lastmod?: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
 }
@@ -14,12 +15,17 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        // Google leans on <lastmod> to schedule crawls; without it a new site's
+        // pages can sit in "Discovered – currently not indexed" for a long time.
+        const newest = latestPostDate();
+
         const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/blog/", changefreq: "weekly", priority: "0.8" },
+          { path: "/", lastmod: newest, changefreq: "weekly", priority: "1.0" },
+          { path: "/blog/", lastmod: newest, changefreq: "weekly", priority: "0.8" },
           ...blogPosts.map(
             (post): SitemapEntry => ({
               path: `/blog/${post.slug}/`,
+              lastmod: post.date,
               changefreq: "monthly",
               priority: "0.6",
             }),
@@ -30,6 +36,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
+            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,

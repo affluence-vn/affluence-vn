@@ -54,7 +54,7 @@ function BlogIndexPage() {
       <main className="mx-auto max-w-6xl px-6 py-14 md:py-20">
         {/* Featured post */}
         <Link
-          to="/blog/$slug"
+          to="/blog/$slug/"
           params={{ slug: featured.slug }}
           className="group grid overflow-hidden rounded-3xl border border-border bg-white transition-all hover:-translate-y-1 hover:shadow-lift md:grid-cols-[1fr_1.2fr]"
         >
@@ -91,7 +91,7 @@ function BlogIndexPage() {
           {rest.map((post) => (
             <Link
               key={post.slug}
-              to="/blog/$slug"
+              to="/blog/$slug/"
               params={{ slug: post.slug }}
               className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-white transition-all hover:-translate-y-1 hover:shadow-lift"
             >

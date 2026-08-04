@@ -1084,3 +1084,33 @@ export function formatPostDate(iso: string): string {
   const [y, m, d] = iso.split("-");
   return `${Number(d)}/${Number(m)}/${y}`;
 }
+
+/**
+ * Pick the "Bài viết liên quan" set for a post.
+ *
+ * Walks the list forward from the current post and wraps around, so each post
+ * hands its links to a different set of neighbours; same-category posts come
+ * first. The previous `blogPosts.slice(0, 2)` piled every internal link onto the
+ * first two entries and left the rest of the blog with a single inbound link —
+ * too little for Google to bother crawling them.
+ */
+export function getRelatedPosts(slug: string, count = 3): BlogPost[] {
+  const index = blogPosts.findIndex((p) => p.slug === slug);
+  if (index === -1) return blogPosts.slice(0, count);
+
+  const ring = Array.from(
+    { length: blogPosts.length - 1 },
+    (_, i) => blogPosts[(index + 1 + i) % blogPosts.length],
+  );
+  const { category } = blogPosts[index];
+
+  return [
+    ...ring.filter((p) => p.category === category),
+    ...ring.filter((p) => p.category !== category),
+  ].slice(0, count);
+}
+
+/** Newest publication date across the blog, as ISO yyyy-mm-dd. */
+export function latestPostDate(): string {
+  return blogPosts.reduce((newest, p) => (p.date > newest ? p.date : newest), blogPosts[0].date);
+}

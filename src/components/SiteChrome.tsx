@@ -38,7 +38,7 @@ export function Nav() {
           <a href="/#team" className="text-[13px] font-semibold text-ink-soft hover:text-ink">
             Đội ngũ
           </a>
-          <Link to="/blog" className="text-[13px] font-semibold text-ink-soft hover:text-ink">
+          <Link to="/blog/" className="text-[13px] font-semibold text-ink-soft hover:text-ink">
             Blog
           </Link>
           <a href="/#lien-he" className="text-[13px] font-semibold text-ink-soft hover:text-ink">
@@ -67,7 +67,7 @@ export function Footer() {
             Agency performance marketing chuyên sâu trong lĩnh vực giáo dục Việt Nam.
           </p>
           <Link
-            to="/blog"
+            to="/blog/"
             className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary hover:underline"
           >
             Blog kiến thức giáo dục

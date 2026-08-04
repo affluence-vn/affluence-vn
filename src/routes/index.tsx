@@ -522,7 +522,7 @@ function BlogSection() {
           {posts.map((post) => (
             <Link
               key={post.slug}
-              to="/blog/$slug"
+              to="/blog/$slug/"
               params={{ slug: post.slug }}
               className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-white transition-all hover:-translate-y-1 hover:shadow-lift"
             >
@@ -553,7 +553,7 @@ function BlogSection() {
 
         <div className="mt-10 text-center">
           <Link
-            to="/blog"
+            to="/blog/"
             className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-7 py-3.5 text-[14px] font-bold text-ink shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift"
           >
             Xem tất cả bài viết

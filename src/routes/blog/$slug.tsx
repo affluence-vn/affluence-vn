@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
 import { BlogArt } from "../../components/BlogArt";
 import { FloatingContact } from "../../components/FloatingContact";
 import { Footer, Nav } from "../../components/SiteChrome";
-import { blogPosts, formatPostDate, getPostBySlug } from "../../lib/blog";
+import { formatPostDate, getPostBySlug, getRelatedPosts } from "../../lib/blog";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -54,7 +54,7 @@ export const Route = createFileRoute("/blog/$slug")({
 
 function BlogPostPage() {
   const { post } = Route.useLoaderData();
-  const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const related = getRelatedPosts(post.slug, 3);
 
   return (
     <div className="min-h-screen bg-page text-ink">
@@ -67,7 +67,7 @@ function BlogPostPage() {
         />
         <div className="relative mx-auto max-w-3xl px-6">
           <Link
-            to="/blog"
+            to="/blog/"
             className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-soft transition-colors hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -150,11 +150,11 @@ function BlogPostPage() {
         {related.length > 0 && (
           <div className="mt-14">
             <h2 className="text-[22px] font-bold tracking-tight">Bài viết liên quan</h2>
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
                 <Link
                   key={p.slug}
-                  to="/blog/$slug"
+                  to="/blog/$slug/"
                   params={{ slug: p.slug }}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-all hover:-translate-y-1 hover:shadow-lift"
                 >
