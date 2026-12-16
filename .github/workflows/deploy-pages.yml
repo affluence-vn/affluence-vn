@@ -20,20 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Build (static prerender)
-        run: bun run build
-
+      # Site is taken down: deploy only the maintenance page.
+      # To restore the full site, revert this commit (or redeploy tag pre-maintenance).
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: maintenance
 
   deploy:
     needs: build
